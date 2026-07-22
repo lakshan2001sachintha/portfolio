@@ -29,7 +29,7 @@ const Footer = () => {
               Sachintha Lakshan
             </h3>
             <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-              Intern Software Engineer passionate about building modern web applications with cutting-edge technologies.
+              Intern Software Engineer / Intern Business Administrator passionate about leveraging technology to solve problems, streamline processes, and contribute to organizational success.
             </p>
           </div>
 

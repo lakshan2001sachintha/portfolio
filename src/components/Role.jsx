@@ -1,7 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import two from '../assets/two.png'
-import pdf from '../assets/Sachintha Lakshan CV.pdf'
 import 'devicon/devicon.min.css'; 
 
 function Role() {
@@ -48,27 +47,14 @@ function Role() {
           
 				<motion.div variants={itemVariants} className="space-y-2">
             <h2 className="text-gray-700 dark:text-gray-200 text-2xl md:text-3xl font-light">
-              Intern Software Engineer
+              Intern Software Engineer / Intern Business Administrator
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-base md:text-lg">
-              Building modern web applications with passion & precision
+              Passionate about creating impactful solutions with innovation and precision.
             </p>
           </motion.div>
                 
 				<motion.div variants={itemVariants} className='flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-4'>
-            <a
-              href={pdf}
-              download={pdf}
-              className="group relative inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 font-semibold shadow-lg shadow-indigo-500/50 hover:shadow-xl hover:shadow-indigo-600/50 hover:scale-105"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                Download CV
-              </span>
-            </a>
-            
             <div className='flex gap-5'>
               <a 
                 href="https://github.com/lakshan2001sachintha" 
