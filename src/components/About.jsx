@@ -1,62 +1,117 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React from 'react';
+import { motion } from 'framer-motion';
+import two from '../assets/two.png';
 
 const About = () => {
+  const flightLogs = [
+    {
+      id: 'LOG-001',
+      title: 'Computing & Info Systems Academic Foundation',
+      desc: 'Ground control training in software architecture, algorithm design, data engineering, and system design fundamentals.',
+    },
+    {
+      id: 'LOG-002',
+      title: 'Full-Stack Orbital Mechanics',
+      desc: 'Hands-on experience engineering scalable web applications using React, Next.js, Spring Boot, Java, MongoDB, and PostgreSQL.',
+    },
+  ];
+
   return (
-    <div>
-      <section
-			id="about"
-			className="flex flex-col gap-x-8 py-16 px-3 md:px-3 sm:py-16 lg:py-24"
-			>
-          <motion.h1 
-            className='text-3xl md:text-4xl font-bold mb-12 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent'
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+    <section id="about" className="section-block">
+      <div className="surface-card p-6 sm:p-10 lg:p-12 border-slate-800/80">
+        <div className="surface-card__glow"></div>
+
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <motion.div
+            className="content-grid gap-5"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.6 }}
           >
-            About Me
-          </motion.h1>
-          
-          <motion.div 
-            className='relative group'
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="section-kicker">ORIGIN STORY</span>
+              <span className="text-xs font-mono text-[var(--star-gold)]">MISSION BRIEFING</span>
+            </div>
+
+            <h2 className="section-title">
+              A developer driven by composition, clarity, and dependable code execution.
+            </h2>
+
+            <p className="section-lead">
+              Every software project is like a mission into the unknown: it requires precise navigation, robust structural integrity, and clear interface communication.
+            </p>
+
+            <p className="text-slate-300 leading-relaxed">
+              With a background in Computing and Information Systems, I bring a methodical approach to web application engineering. I enjoy crafting solutions where design aesthetic and engineering reliability move in perfect sync.
+            </p>
+
+            <div className="editorial-rule my-2"></div>
+
+            <div className="grid gap-3">
+              <div className="flex items-center gap-3 text-sm text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-[var(--star-gold)]"></span>
+                <span>Intern Software Engineer with real project experience</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-[var(--star-cyan)]"></span>
+                <span>Specialized in modern front-end & full-stack web builds</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-slate-300">
+                <span className="h-2 w-2 rounded-full bg-purple-400"></span>
+                <span>Strong backend fundamentals in Spring Boot, Java & Databases</span>
+              </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a className="button-primary" href="#projects">
+                View Explored Planets
+              </a>
+              <a className="button-ghost" href="#contact">
+                Transmit Signal
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Mission Briefing Cards */}
+          <motion.div
+            className="grid gap-4"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
           >
-            {/* Glassmorphism card */}
-            <div className='relative backdrop-blur-md bg-gradient-to-br from-white/80 to-white/40 dark:from-slate-800/80 dark:to-slate-900/40 rounded-2xl p-8 md:p-10 border border-white/20 dark:border-slate-700/20 shadow-2xl hover:shadow-indigo-500/20 transition-all duration-300'>
-              {/* Decorative corner accents */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-indigo-500/20 to-transparent rounded-bl-full"></div>
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-purple-500/20 to-transparent rounded-tr-full"></div>
-              
-              <div className='relative space-y-6'>
-                {/* Intro badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-full text-indigo-700 dark:text-indigo-300 text-sm font-semibold">
-                  <span className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></span>
-                  Currently Available for Opportunities
-                </div>
-                
-                <p className='text-gray-700 dark:text-gray-200 leading-relaxed text-lg md:text-xl'>
-                  Motivated undergraduate in <span className="font-semibold text-indigo-600 dark:text-indigo-400">Computing and Information Systems</span> at Sabaragamuwa University of Sri Lanka, with practical experience in <span className="font-semibold text-indigo-600 dark:text-indigo-400">full-stack development</span>.
-                </p>
-                
-                <p className='text-gray-600 dark:text-gray-300 leading-relaxed text-base md:text-lg'>
-                  Skilled in designing and developing responsive web applications using <span className="font-medium text-gray-800 dark:text-gray-100">React js</span>, <span className="font-medium text-gray-800 dark:text-gray-100">Next js</span>, <span className="font-medium text-gray-800 dark:text-gray-100">ASP.NET</span>, <span className="font-medium text-gray-800 dark:text-gray-100">Spring Boot</span>, and databases such as SQL with hands-on experience in Agile/Scrum development.
-                </p>
-                
-                <div className="flex flex-wrap gap-3 pt-4">
-                  <span className="px-4 py-2 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 border border-indigo-200/50 dark:border-indigo-700/50">Problem Solving</span>
-                  <span className="px-4 py-2 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 border border-indigo-200/50 dark:border-indigo-700/50">Team Collaboration</span>
-                  <span className="px-4 py-2 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 border border-indigo-200/50 dark:border-indigo-700/50">Agile Development</span>
-                </div>
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+                <span className="text-xs font-mono text-[var(--star-cyan)] tracking-wider">
+                  FLIGHT_LOGS // RECENT DIRECTIVES
+                </span>
+                <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
+              </div>
+
+              <div className="grid gap-4">
+                {flightLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-[var(--star-gold)]/40 transition-colors group"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-[0.68rem] font-mono text-[var(--star-gold)] group-hover:text-[var(--star-cyan)] transition-colors">
+                        {log.id}
+                      </span>
+                      <span className="text-[0.65rem] font-mono text-slate-500">DECRYPTED</span>
+                    </div>
+                    <h3 className="text-base font-bold text-white font-heading">{log.title}</h3>
+                    <p className="mt-1 text-xs text-slate-400 leading-relaxed">{log.desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
-      </section>
-    </div>
-  )
-}
+        </div>
+      </div>
+    </section>
+  );
+};
 
-export default About
+export default About;

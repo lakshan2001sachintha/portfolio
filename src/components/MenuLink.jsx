@@ -1,23 +1,31 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React from 'react';
+import { motion } from 'framer-motion';
 
-const MenuLink = (props) => {
+const MenuLink = ({ href, label, active = false, onNavigate, mobile = false }) => {
+  const handleClick = (event) => {
+    if (onNavigate) {
+      event.preventDefault();
+      onNavigate(href);
+    }
+  };
+
   return (
-    <motion.a 
-      href={props.url}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className='relative group text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300 py-2'
+    <motion.a
+      href={href}
+      onClick={handleClick}
+      aria-current={active ? 'page' : undefined}
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.98 }}
+      className={`nav-link ${mobile ? 'nav-link--mobile text-lg py-3' : ''}`}
     >
-      {props.linkname}
-      
-      {/* Animated underline */}
-      <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-indigo-600 to-purple-600 group-hover:w-full transition-all duration-300 ease-out"></span>
-      
-      {/* Hover glow effect */}
-      <span className="absolute inset-0 blur-xl bg-indigo-500/0 group-hover:bg-indigo-500/20 transition-all duration-300 -z-10"></span>
+      <span>{label}</span>
+      {active ? (
+        <span className="ml-2 text-[0.65rem] font-mono font-bold tracking-[0.2em] text-[var(--star-gold)] px-1.5 py-0.5 rounded bg-[rgba(245,196,81,0.15)] border border-[rgba(245,196,81,0.3)]">
+          LOC
+        </span>
+      ) : null}
     </motion.a>
-  )
-}
+  );
+};
 
-export default MenuLink
+export default MenuLink;
