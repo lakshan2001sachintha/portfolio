@@ -1,6 +1,5 @@
 import { MotionConfig } from 'framer-motion';
-import ForestVeil from './components/ForestVeil';
-import WorldCanvas from './worlds/WorldCanvas';
+import Stage from './components/Stage';
 import NavBar from './components/NavBar';
 import Role from './components/Role';
 import About from './components/About';
@@ -14,8 +13,7 @@ import './App.css';
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <ForestVeil />
-      <WorldCanvas />
+      <Stage />
       <NavBar />
       <main>
         <Role />
