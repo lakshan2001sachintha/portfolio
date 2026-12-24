@@ -11,7 +11,8 @@ const facts = [
 
 function About() {
   return (
-    <section id="about" className="section shell about">
+    <section id="about" data-zone="forest" className="section shell about">
+      <div className="sprite sprite--about" data-world="sprite" data-seed="4" data-depth="50" />
       <Reveal className="about__portrait">
         <div className="pod">
           <img src={portrait} alt="Sachintha Lakshan, arms crossed, in a blue polo shirt" width="900" height="900" />
@@ -19,7 +20,7 @@ function About() {
         <span className="pod__orbit" aria-hidden="true"><i /></span>
       </Reveal>
       <div>
-        <h2 className="title"><Decode text="The human behind the worlds" /></h2>
+        <h2 className="title"><Decode text="The human in the forest" /></h2>
         <Reveal>
           <p className="lead">
             I like software that is clear to use and dependable underneath. I work

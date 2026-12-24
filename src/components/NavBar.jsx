@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import SoundToggle from './SoundToggle';
 import { FiMenu, FiX } from 'react-icons/fi';
 
 const links = [
@@ -50,6 +51,7 @@ function NavBar() {
       <div className="shell nav__bar">
         <a href="#hero" className="nav__name" onClick={() => setOpen(false)}>Sachintha</a>
         <nav className="nav__links" aria-label="Main">{items}</nav>
+        <SoundToggle />
         <button
           type="button"
           className="nav__toggle"

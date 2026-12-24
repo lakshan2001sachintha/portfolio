@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import Decode from './Decode';
+import Helicoradian from './Helicoradian';
 import Reveal from './Reveal';
 
 const stops = [
@@ -35,8 +36,10 @@ function JourneyTimeline() {
   const top = useTransform(progress, (v) => `${v * 100}%`);
 
   return (
-    <section id="journey" className="section shell">
-      <div className="jelly jelly--journey" data-world="jelly" data-light="0.45" data-fade="0.8" />
+    <section id="journey" data-zone="forest" className="section shell">
+      <div className="sprite sprite--journey" data-world="sprite" data-seed="5" data-depth="50" />
+      <div className="sprite sprite--journey-2" data-world="sprite" data-seed="6" data-depth="30" data-fade="0.75" />
+      <Helicoradian className="spirals--journey" plants={[[0, 34, 24], [30, 44, 30], [68, 30, 20]]} />
       <h2 className="title"><Decode text="The route so far" /></h2>
       <ol ref={ref} className="route">
         <li className="route__track" aria-hidden="true">
