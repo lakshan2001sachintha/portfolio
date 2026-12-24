@@ -18,7 +18,7 @@ export function Uploader({ onUploaded, multiple = true }) {
   return (
     <div>
       <button type="button" className={`drop ${over ? 'is-over' : ''}`} onClick={() => input.current.click()} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); start(e.dataTransfer.files); }}>
-        <FiUploadCloud aria-hidden="true" /><span><strong>Drop {multiple ? 'images' : 'an image'} here</strong> or choose from your device</span><small>JPG, PNG, WebP or AVIF, up to 10 MB</small>
+        <FiUploadCloud aria-hidden="true" /><span><strong>Drop {multiple ? 'images' : 'an image'} here</strong> or choose from your device</span><small>JPG, PNG or WebP, up to 10 MB</small>
       </button>
       <input ref={input} type="file" accept={ACCEPT} multiple={multiple} hidden onChange={(e) => { start(e.target.files); e.target.value = ''; }} />
       <ul className="jobs" aria-live="polite">

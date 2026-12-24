@@ -13,11 +13,11 @@ export async function api(method, path, body) {
   throw Object.assign(new Error(data.error), data, { status: response.status, message: data.error });
 }
 
-const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export const ACCEPT = TYPES.join(',');
 /** Sends a file straight to Cloudinary with a one-time signature from our server. */
 export async function upload(file, onProgress) {
-  if (!TYPES.includes(file.type)) throw new Error(`${file.name} is not a JPG, PNG, WebP or AVIF image.`);
+  if (!TYPES.includes(file.type)) throw new Error(`${file.name} is not a JPG, PNG or WebP image.`);
   if (file.size > 10_000_000) throw new Error(`${file.name} is over 10 MB.`);
   const ticket = await api('POST', 'media/ticket', { name: file.name, type: file.type, size: file.size });
   const form = new FormData(); Object.entries(ticket.fields).forEach(([k, v]) => form.append(k, v)); form.append('file', file);

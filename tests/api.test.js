@@ -133,6 +133,13 @@ test('images: upload, replace, publish and delete', only, async () => {
   await call('PUT', `admin/entries/project/${project.id}`, { data: project.data }); assert.equal((await call('DELETE', `admin/media/${ticket.id}`)).status, 409, 'still live');
   await call('POST', 'admin/publish'); assert.equal((await call('DELETE', `admin/media/${ticket.id}`)).status, 200); assert.equal(cloud.state.files.size, 0);
 });
+test('uploads follow the preset settings', only, async () => {
+  assert.equal((await call('POST', 'admin/media/ticket', { name: 'x.avif', type: 'image/avif', size: 1000 })).status, 422);
+  const plain = await upload(); assert.equal(plain.response.status, 200); assert.equal(plain.ticket.fields.transformation, 'c_limit,h_2000,w_2000'); assert.equal(plain.ticket.fields.allowed_formats, 'jpg,jpeg,png,webp'); assert.ok(!('upload_preset' in plain.ticket.fields));
+  process.env.CLOUDINARY_UPLOAD_PRESET = 'my-preset';
+  try { const named = await upload(); assert.equal(named.response.status, 200); assert.equal(named.ticket.fields.upload_preset, 'my-preset'); } finally { delete process.env.CLOUDINARY_UPLOAD_PRESET; }
+  cloud.state.files.clear();
+});
 test('files that are too small are removed again, and outages are reported', only, async () => {
   const { ticket, receipt } = await upload(PNG); assert.equal((await call('POST', `admin/media/${ticket.id}/finish`, receipt)).status, 422); assert.equal(cloud.state.files.size, 0);
   assert.equal((await upload(Buffer.from('not an image'))).response.status, 400);

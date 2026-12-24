@@ -141,7 +141,7 @@ const ADMIN = [
 
   ['POST', 'media/ticket', async ({ body }) => {
     const name = typeof body.name === 'string' ? body.name.replace(/[^\p{L}\p{N} ._()-]/gu, '').trim().slice(0, 100) || 'image' : 'image';
-    if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(body.type)) throw new Problem(422, 'Use a JPG, PNG, WebP or AVIF image.');
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(body.type)) throw new Problem(422, 'Use a JPG, PNG or WebP image.');
     if (!(body.size > 0 && body.size <= cloudinary.MAX_BYTES)) throw new Problem(422, 'Use an image under 10 MB.');
     const issued = cloudinary.ticket(); const [row] = await query('insert into portfolio.media (public_id, name) values ($1, $2) returning id', [issued.publicId, name]);
     await sweep(); return { id: row.id, url: issued.url, fields: issued.fields };
@@ -153,7 +153,7 @@ const ADMIN = [
     if (!real) throw new Problem(422, 'The upload did not arrive. Try again.');
     if (!cloudinary.FORMATS.includes(real.format) || real.bytes > cloudinary.MAX_BYTES || !(real.width >= 50 && real.height >= 50)) {
       await cloudinary.destroy(row.public_id); await query('delete from portfolio.media where id = $1', [row.id]);
-      throw new Problem(422, 'Use a JPG, PNG, WebP or AVIF image under 10 MB, at least 50 pixels each way.');
+      throw new Problem(422, 'Use a JPG, PNG or WebP image under 10 MB, at least 50 pixels each way.');
     }
     const [done] = await query("update portfolio.media set status = 'ready', version = $2, format = $3, width = $4, height = $5, bytes = $6 where id = $1 returning *", [row.id, real.version, real.format === 'jpeg' ? 'jpg' : real.format, real.width, real.height, real.bytes]);
     await log(admin.email, 'uploaded', 'media', done.name); return { status: 201, data: cloudinary.present(done) };
