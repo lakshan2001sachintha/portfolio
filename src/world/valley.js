@@ -3,7 +3,7 @@ import {
   Mesh, PlaneGeometry, Points, Quaternion, Vector3,
 } from 'three';
 import { boulder, broadleaf, fern, flower, grass, growTree, lantern, leafCluster, mushrooms, skyRock, spiral, vine } from './flora';
-import { browser, glider, moth, seed as willowSeed, swimmer } from './fauna';
+import { browser, glider, moth, swimmer } from './fauna';
 import { chasm, GROVE, groundHeight, LAKE, riverX, RUINS, trailX } from './layout';
 import { PALETTE, shader, shine } from './materials';
 import { rng } from './random';
@@ -180,7 +180,7 @@ export function createSkyMountains(mats) {
 
 /* ---------- things that move by themselves ---------- */
 const m4 = new Matrix4(); const quat = new Quaternion(); const at = new Vector3(); const next = new Vector3(); const size = new Vector3(); const dir = new Vector3();
-const FORWARD = new Vector3(0, 0, 1); const turn = new Quaternion(); const look = new Matrix4(); const ZERO = new Vector3(); const UP = new Vector3(0, 1, 0);
+const FORWARD = new Vector3(0, 0, 1); const look = new Matrix4(); const ZERO = new Vector3(); const UP = new Vector3(0, 1, 0);
 
 function flock(geometry, material, count, path, scale, { glow = true, small = true } = {}) {
   const mesh = new InstancedMesh(geometry, material, count);
@@ -230,25 +230,8 @@ export function createWildlife(mats, quality) {
     p.set(trailX(herd[i][1]) + x, groundHeight(trailX(herd[i][1]) + x, z) + Math.abs(Math.sin(t * 7 + i)) * 0.09 * Math.sin(k * Math.PI), z);
   }, (i) => 0.95 + r(i, 4) * 0.5);
 
-  // willow seeds drift on the air and gather around a resting pointer
-  const seeds = []; const count = quality.seeds; const mesh = new InstancedMesh(willowSeed(), mats.seed, count); mesh.instanceMatrix.setUsage(DynamicDrawUsage); mesh.frustumCulled = false; mesh.layers.set(1);
-  for (let i = 0; i < count; i += 1) seeds.push({ pull: new Vector3() });
-  const drift = {
-    mesh,
-    update(t, camera, lure) {
-      seeds.forEach((s, i) => {
-        const z = wrapZ(-r(i, 1) * 40 - t * 0.12, camera, 30);
-        at.set(camera.position.x + (r(i, 2) - 0.5) * 24 + Math.sin(t * 0.21 + i * 1.7) * 1.8, camera.position.y - 2 + r(i, 3) * 7 + Math.sin(t * 0.33 + i) * 0.9, z);
-        if (lure) { next.subVectors(lure, at).add(s.pull.clone().negate()); const d = next.length(); if (d < 5.5 && d > 0.9) s.pull.addScaledVector(next, 0.012); }
-        s.pull.multiplyScalar(0.985); at.add(s.pull);
-        quat.setFromAxisAngle(FORWARD, Math.sin(t * 0.4 + i) * 0.35); quat.multiply(turn.setFromAxisAngle(UP, t * 0.15 + i));
-        const k = 0.4 + r(i, 5) * 0.38; m4.compose(at, quat, size.set(k, k, k)); mesh.setMatrixAt(i, m4);
-      });
-      mesh.instanceMatrix.needsUpdate = true;
-    },
-  };
-  const group = new Group(); const all = [gliders, moths, swimmers, browsers]; group.add(...all.map((f) => f.mesh), mesh);
-  return { group, update(t, camera, lure) { all.forEach((f) => f.update(t, camera)); drift.update(t, camera, lure); } };
+  const group = new Group(); const all = [gliders, moths, swimmers, browsers]; group.add(...all.map((f) => f.mesh));
+  return { group, update(t, camera) { all.forEach((f) => f.update(t, camera)); } };
 }
 
 /** Air full of spores, wrapped around the camera so it never runs out. */

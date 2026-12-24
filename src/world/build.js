@@ -5,6 +5,7 @@ import { createGround, createSkyMountains, createSpores, createWildlife, plantVa
 import { createFall, createLake, createRiver, releaseFalls } from './water';
 import { createSky, MOONLIGHT } from './sky';
 import { createJellyfish } from './jellyfish';
+import { createSeeds } from './seeds';
 import { broadleaf, lantern, skyRock } from './flora';
 import { cameraAt, GROVE, LAKE, MOODS, riverX, RUINS } from './layout';
 import { lotus, pad } from './pads';
@@ -60,6 +61,7 @@ export async function buildWorld({ renderer, content, quality, cancelled }) {
   world.add(createShafts(mats, [[2, 26, -66, 1.2], [-9, 27, -74, 1], [10, 25, -88, 0.9], [-3, 26, -118, 1.5], [8, 26, -124, 1], [-3, 25, -402, 1], [RUINS.x + 5, 26, RUINS.z - 1, 1.6], [RUINS.x - 7, 25, RUINS.z - 6, 1]]));
   const life = createWildlife(mats, quality); world.add(life.group);
   const jellyfish = createJellyfish(quality); world.add(jellyfish.mesh);
+  const seeds = createSeeds(quality); world.add(seeds.mesh);
   const spores = createSpores(quality.spores); world.add(spores);
   await rest(); if (cancelled()) return null;
   finishGlow();
@@ -119,7 +121,7 @@ export async function buildWorld({ renderer, content, quality, cancelled }) {
       });
     }
     lake.material.uniforms.time.value = time * 0.22;
-    life.update(time, camera, lure); jellyfish.update(time, camera);
+    life.update(time, camera); jellyfish.update(time, camera); seeds.update(time, camera, lure);
 
     // one real lamp follows the place being visited
     if (t < 1.4) { lampAt.set(17, 4, -17); lampTone.copy(PALETTE.cyan); lamp.intensity = 26; } else if (t < 2.5) { lampAt.set(GROVE.x, 5.5, GROVE.z + 4); lampTone.copy(tones12[Math.max(grove.pods.findIndex((p) => p.userData.name === state.skill), 0)]); lamp.intensity = 34; } else if (t < 7) { const i = MathUtils.clamp(Math.round(t) - 3, 0, islands.length - 1); lampAt.copy(islands[i].position).add(centre.set(0, 3.2, 3.4)); lampTone.copy(tones[i]); lamp.intensity = 42; } else if (t < 10.6) { const i = MathUtils.clamp(Math.round(t) - 8, 0, landmarks.gems.length - 1); lampAt.copy(landmarks.gems[i].position); lampTone.set(content.journey[i].color); lamp.intensity = 55; } else { lampAt.set(RUINS.x + 3, 5.2, RUINS.z + 9.5); lampTone.set('#a9d8ff'); lamp.intensity = 13; }

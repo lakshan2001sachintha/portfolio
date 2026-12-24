@@ -232,7 +232,6 @@ export function createMaterials() {
     crystal: standard('#ffffff', 0.12, { emit: true }, { vertexColors: true, metalness: 0.1, flatShading: true }),
     glider: enhance(new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }), { emit: true, motion: 'float beat = sin(uTime * 2.1 + vPhase - abs(transformed.x) * .55); transformed.y += beat * pow(abs(transformed.x), 1.25) * .34; transformed.x *= 1. - .1 * abs(beat);' }),
     moth: enhance(new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }), { emit: true, motion: 'float beat = sin(uTime * 13. + vPhase * 3.); transformed.y += beat * abs(transformed.x) * .95; transformed.x *= 1. - .35 * abs(beat);' }),
-    seed: enhance(new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }), { emit: true, motion: 'float puff = sin(uTime * 1.3 + vPhase); float away = length(transformed.xz); transformed.y += puff * away * away * .45; transformed.xz *= 1. - puff * .1;' }),
     swimmer: enhance(new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }), { emit: true, motion: 'transformed.x += sin(uTime * 2.4 + vPhase + transformed.z * 2.2) * .13 * (1. - transformed.z); transformed.y += sin(uTime * 1.6 + vPhase) * abs(transformed.x) * .3;' }),
     shell: standard('#ffffff', 0.35, { emit: true }, { vertexColors: true, side: DoubleSide }),
   };

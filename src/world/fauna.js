@@ -35,23 +35,6 @@ export function moth(glow = PALETTE.cyan) {
   return b.build();
 }
 
-/** Drifting seed of the great willow: a parasol of luminous filaments. */
-export function seed() {
-  const b = new Builder(); const white = C('#dff6ff');
-  b.blob(V(0, 0, 0), 0.05, white, lit(PALETTE.white, 2.4), 1.5, 7);
-  for (let i = 0; i < 22; i += 1) {
-    const a = (i / 22) * 6.283; const long = i % 2 ? 0.62 : 0.46;
-    const path = [0, 0.3, 0.65, 1].map((t) => V(Math.cos(a) * long * Math.sin(t * 1.7), 0.02 + 0.3 * t - 0.42 * t * t, Math.sin(a) * long * Math.sin(t * 1.7)));
-    b.tube(path, () => 0.0045, 3, white, (t) => lit(PALETTE.white, 0.35 + t * 0.5));
-    b.blob(path[3], 0.014, white, lit(PALETTE.lilac, 2), 1, 4);
-  }
-  for (let i = 0; i < 6; i += 1) {
-    const a = (i / 6) * 6.283;
-    b.tube([V(0, 0, 0), V(Math.cos(a) * 0.05, -0.25, Math.sin(a) * 0.05), V(Math.cos(a + 0.6) * 0.09, -0.5, Math.sin(a + 0.6) * 0.09)], () => 0.004, 3, white, (t) => lit(PALETTE.lilac, 0.8 - t * 0.5));
-  }
-  return b.build();
-}
-
 /** Lake dweller: long fins, a lit spine. Length runs along z. */
 export function swimmer() {
   const b = new Builder(); const body = C('#123a55');
