@@ -23,7 +23,11 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)', argsIgnorePattern: '^[A-Z]' }],
     },
+  },
+  {
+    files: ['server/**', 'api/**', 'tests/**', 'vite.config.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

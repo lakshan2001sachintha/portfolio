@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { FiArrowUp, FiCheck, FiCopy, FiDownload, FiSend } from 'react-icons/fi';
 import Rise from './Rise';
-import { links } from '../content';
+import { links, profile, settings } from '../content';
 import { effects } from '../sound/soundscape';
 import { rig } from '../world/store';
 import pdf from '../assets/Sachintha Lakshan CV.pdf';
@@ -32,9 +32,9 @@ function Footer() {
     <footer id="contact" className="contact">
       <div className="place shell" data-stop="contact">
         <Rise className="place__text">
-          <h2>The tree is listening</h2>
+          <h2>{settings.contactHeading}</h2>
           <form className="whisper" onSubmit={send}>
-            <p className="whisper__line"><label htmlFor="name">Hi Sachintha, I’m</label> <input id="name" name="name" autoComplete="name" placeholder="your name" required /></p>
+            <p className="whisper__line"><label htmlFor="name">Hi {profile.name.split(/\s+/)[0]}, I’m</label> <input id="name" name="name" autoComplete="name" placeholder="your name" required /></p>
             <fieldset>
               <legend>and I’d like to talk about</legend>
               <div className="whisper__topics">
@@ -55,12 +55,13 @@ function Footer() {
           <span role="status">{copied && 'Copied'}</span>
         </p>
         <ul>
-          <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer"><FaLinkedinIn aria-hidden="true" /> LinkedIn</a></li>
-          <li><a href={links.github} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" /> GitHub</a></li>
+          {links.linkedin && <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer"><FaLinkedinIn aria-hidden="true" /> LinkedIn</a></li>}
+          {links.github && <li><a href={links.github} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" /> GitHub</a></li>}
+          {links.others.map((link) => <li key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}
           <li><a href={pdf} download><FiDownload aria-hidden="true" /> CV</a></li>
           <li><a href="#hero"><FiArrowUp aria-hidden="true" /> Back to the valley</a></li>
         </ul>
-        <p>© {new Date().getFullYear()} Sachintha Lakshan</p>
+        <p>© {new Date().getFullYear()} {profile.name}</p>
       </div>
     </footer>
   );

@@ -3,16 +3,20 @@ import ProjectCards from './ProjectCards';
 import Rise from './Rise';
 import { further, projects } from '../content';
 
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four'];
+const many = (n, word) => `${n} ${word}${n === 'One' || n === 'one' ? '' : 's'}`;
+
 function Projects() {
+  const count = COUNT[projects.length];
   return (
     <section id="projects" aria-label="Projects">
       <Rise className="shell projects__intro">
-        <h2>Four islands, four projects</h2>
+        <h2>{many(count, 'island')}, {many(count.toLowerCase(), 'project')}</h2>
         <p className="lead">Drag an island to turn what grows on it.</p>
       </Rise>
-      {projects.map((project, index) => <ProjectCards key={project.title} index={index} {...project} />)}
+      {projects.map((project, index) => <ProjectCards key={index} index={index} {...project} />)}
       <div className="further shell" data-stop="further">
-        <Rise>
+        {further.length > 0 && <Rise>
           <h3>Further out</h3>
           <ul>
             {further.map((item) => (
@@ -25,7 +29,7 @@ function Projects() {
               </li>
             ))}
           </ul>
-        </Rise>
+        </Rise>}
       </div>
     </section>
   );

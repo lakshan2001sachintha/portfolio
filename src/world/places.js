@@ -68,7 +68,7 @@ export function createGrove(groups, mats) {
     const tone = C(group.color); const x = (g - 1) * 4.7;
     const stem = Array.from({ length: 13 }, (_, i) => { const t = i / 12; return V(x * Math.min(t * 2.3, 1) + Math.sin(t * 8 + g) * 0.5, t * 10.2, -1 + Math.cos(t * 6 + g) * 0.7); });
     b.tube(stem, (t, a) => (0.42 * (1 - t) + 0.07) * (1 + 0.18 * Math.sin(a * 4 + t * 14)) + 0.5 * Math.exp(-t * 14), 10, C('#1c4650'), (t, a) => lit(tone, Math.sin(a * 2 + t * 26) > 0.86 ? 0.9 : 0.04));
-    group.items.forEach((skill, i) => {
+    group.items.slice(0, 4).forEach((skill, i) => {
       const at = V(x + (i % 2 ? 1.35 : -1.35), 2.35 + i * 2.15, 0.5 + (i % 2) * 0.4);
       const from = stem[Math.round(((at.y - 0.7) / 10.2) * 12)];
       b.tube([from, from.clone().lerp(at, 0.5).add(V(0, -0.35, 0.2)), at.clone().add(V(0, -0.62, 0))], (t) => 0.11 * (1 - t) + 0.045, 6, C('#1c4650'), (t) => lit(tone, 0.1 + 0.45 * t));
@@ -151,13 +151,13 @@ export function createIslands(projects, mats) {
   const plants = [mushrooms(3), flower(4), broadleaf(5), fern(6), flower(8, PALETTE.turquoise), mushrooms(9, PALETTE.violet)];
   const strand = vine(3.4, PALETTE.turquoise, 5);
   const crown = [];
-  const islands = ISLANDS.map(({ at, radius }, i) => {
+  const islands = ISLANDS.slice(0, projects.length).map(({ at, radius }, i) => {
     const random = rng(i + 40); const root = new Group(); root.position.set(...at);
     const rock = skyRock({ seed: i * 5 + 3, radius, depth: 9.5, peak: 0.12, rings: 34, sides: 44 });
     root.add(solid(rock.geometry, mats.rock));
     const tone = C(projects[i].color);
-    const b = new Builder(); STRUCTURES[i](b);
-    const structure = solid(b.build(), i % 2 ? mats.stone : mats.shell); structure.position.y = 0.35; structure.scale.setScalar(1.12); root.add(structure);
+    const b = new Builder(); const { art, ratio } = projects[i]; STRUCTURES[art](b);
+    const structure = solid(b.build(), art % 2 ? mats.stone : mats.shell); structure.position.y = 0.35; structure.scale.setScalar(1.12); root.add(structure);
     rock.top.forEach((p, k) => {
       if (Math.hypot(p.x, p.z) < 2.7) return;
       const kind = Math.floor(random() * plants.length);
@@ -171,7 +171,6 @@ export function createIslands(projects, mats) {
       const fall = createFall(1.1, 15 + random() * 6, 1.1); const e = rock.edge(a) * 0.96;
       fall.position.set(Math.cos(a) * e, -0.1, Math.sin(a) * e); fall.rotation.y = Math.PI / 2 - a; root.add(fall);
     }
-    const ratio = [800 / 1880, 914 / 1734, 930 / 1900, 935 / 1890][i];
     const screen = createScreen(projects[i].image, 6.6, ratio, tone, mats);
     screen.position.set(i % 2 ? -0.6 : 0.6, 6.9, -0.6); root.add(screen);
     root.userData = { structure, screen, spin: 0, push: 0, home: root.position.clone(), hover: 0 };
@@ -184,7 +183,7 @@ export function createIslands(projects, mats) {
 /* ---------- journey: three arches ---------- */
 export function createLandmarks(colors, mats) {
   const group = new Group(); const gems = [];
-  LANDMARKS.forEach(([x, z], i) => {
+  LANDMARKS.slice(0, colors.length).forEach(([x, z], i) => {
     const y = groundHeight(x, z); const tone = C(colors[i]);
     const gate = solid(arch(i * 4 + 2, 4.6 + i * 0.3, 8.6 - i * 0.6, 1.05), mats.rock); gate.position.set(x, y, z); gate.rotation.y = i % 2 ? -0.35 : 0.35; group.add(gate);
     const b = new Builder();
@@ -281,11 +280,11 @@ export function createRuins(certificates, mats) {
     const spot = new Group(); const a = (i / certificates.length) * Math.PI * 2;
     spot.position.set(Math.sin(a) * 5.9, 0.1, Math.cos(a) * 5.9); spot.rotation.y = a;
     spot.add(solid(pedestal, mats.stone));
-    const { g, animate } = ARTIFACTS[i](mats); g.position.y = 2.75;
+    const { g, animate } = ARTIFACTS[certificate.art](mats); g.position.y = 2.75;
     const screen = createScreen(certificate.image, 2.9, certificate.ratio, PALETTE.cyan, mats); screen.position.set(0, 5.35, -0.7); screen.rotation.x = 0.08;
     const hit = new Mesh(new SphereGeometry(1.6, 10, 8), new MeshBasicMaterial({ visible: false })); hit.position.y = 2.6;
     spot.add(g, screen, hit); turntable.add(spot);
-    spot.userData = { artifact: g, animate, screen, on: 0, spin: 0, push: 0 };
+    spot.userData = { artifact: g, animate, screen, flat: certificate.art === 1, on: 0, spin: 0, push: 0 };
     return spot;
   });
   // leaning monoliths around the dais

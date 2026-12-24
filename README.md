@@ -1,16 +1,44 @@
-# React + Vite
+# Sachintha Lakshan's portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Three.js portfolio set in a glowing forest, with a private admin at `/admin`.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+The public page works on its own. Without a database it shows the content in `shared/defaults.js`, and the admin says what is missing.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Set up the admin on Vercel
 
-## Expanding the ESLint configuration
+1. **Database.** In the Vercel project open Storage, create a Neon Postgres database and connect it to Production. This adds `DATABASE_URL`. Any other Postgres, such as Supabase, works too: paste its pooled address as `DATABASE_URL`. Tables are created on first use, filled with the current portfolio.
+2. **First admin.** Under Settings > Environment Variables add `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12 characters or more). They are read only while no admin exists. After your first sign-in, delete `ADMIN_PASSWORD`.
+3. **Images.** From the Cloudinary dashboard, under API Keys, add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Mark the secret as sensitive.
+4. **Redeploy**, then open `/admin`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Set these for Production only, or give Preview its own database, so test deployments cannot change the live content.
+
+For local work copy `.env.example` to `.env.local`. It is ignored by Git.
+
+**Forgot the password?** Put `DATABASE_URL` in `.env.local` and run `npm run admin:create`. It sets a new password for that email and signs out every device.
+
+## How it fits together
+
+- `shared/` describes the editable content once. Forms and server checks both use it. `compose.js` turns the draft into what the page shows.
+- `server/` holds the API, served by one Vercel function in `api/index.js`.
+- `src/admin/` is the admin. It has its own HTML entry, styles and bundle, so it cannot affect the public page.
+- Saving changes a draft. Publishing stores a full snapshot, and the public page reads only the newest one. If that fails, it shows the built-in content.
+
+**To undo everything:** remove `DATABASE_URL` and redeploy, and the page returns to its built-in content. All admin tables live in one schema, removed with `drop schema portfolio cascade`.
+
+## Checks
+
+```
+npm run lint
+npm run build
+TEST_DATABASE_URL=postgres://… npm test
+```
+
+Use an empty, disposable database for the tests: they drop the `portfolio` schema.

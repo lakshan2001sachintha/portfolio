@@ -114,7 +114,7 @@ export async function buildWorld({ renderer, content, quality, cancelled }) {
       const delta = MathUtils.euclideanModulo(goal - now + Math.PI, Math.PI * 2) - Math.PI; ruins.turntable.rotation.y = now + (still ? delta : delta * (1 - Math.exp(-dt * 3)));
       ruins.artifacts.forEach((spot, i) => {
         const u = spot.userData; u.on = MathUtils.damp(u.on, i === state.certificate ? 1 : 0, 4, dt || 1);
-        u.push *= 0.95; u.spin += dt * (0.12 + u.on * 0.2) + u.push; u.artifact.rotation.y = u.on > 0.5 && i === 1 ? Math.sin(u.spin) * 0.6 : u.spin;
+        u.push *= 0.95; u.spin += dt * (0.12 + u.on * 0.2) + u.push; u.artifact.rotation.y = u.on > 0.5 && u.flat ? Math.sin(u.spin) * 0.6 : u.spin;
         u.artifact.position.y = 2.65 + u.on * 0.12 + Math.sin(time * 0.7 + i) * 0.07; u.artifact.scale.setScalar(0.85 + u.on * 0.28); u.animate(time, u.on); u.screen.visible = u.on > 0.02 && t > 10.2; u.screen.scale.setScalar(Math.max(u.on, 0.001));
       });
     }
@@ -122,7 +122,7 @@ export async function buildWorld({ renderer, content, quality, cancelled }) {
     life.update(time, camera, lure); jellyfish.update(time, camera);
 
     // one real lamp follows the place being visited
-    if (t < 1.4) { lampAt.set(17, 4, -17); lampTone.copy(PALETTE.cyan); lamp.intensity = 26; } else if (t < 2.5) { lampAt.set(GROVE.x, 5.5, GROVE.z + 4); lampTone.copy(tones12[Math.max(grove.pods.findIndex((p) => p.userData.name === state.skill), 0)]); lamp.intensity = 34; } else if (t < 7) { const i = MathUtils.clamp(Math.round(t) - 3, 0, 3); lampAt.copy(islands[i].position).add(centre.set(0, 3.2, 3.4)); lampTone.copy(tones[i]); lamp.intensity = 42; } else if (t < 10.6) { const i = MathUtils.clamp(Math.round(t) - 8, 0, 2); lampAt.copy(landmarks.gems[i].position); lampTone.set(content.journey[i].color); lamp.intensity = 55; } else { lampAt.set(RUINS.x + 3, 5.2, RUINS.z + 9.5); lampTone.set('#a9d8ff'); lamp.intensity = 13; }
+    if (t < 1.4) { lampAt.set(17, 4, -17); lampTone.copy(PALETTE.cyan); lamp.intensity = 26; } else if (t < 2.5) { lampAt.set(GROVE.x, 5.5, GROVE.z + 4); lampTone.copy(tones12[Math.max(grove.pods.findIndex((p) => p.userData.name === state.skill), 0)]); lamp.intensity = 34; } else if (t < 7) { const i = MathUtils.clamp(Math.round(t) - 3, 0, islands.length - 1); lampAt.copy(islands[i].position).add(centre.set(0, 3.2, 3.4)); lampTone.copy(tones[i]); lamp.intensity = 42; } else if (t < 10.6) { const i = MathUtils.clamp(Math.round(t) - 8, 0, landmarks.gems.length - 1); lampAt.copy(landmarks.gems[i].position); lampTone.set(content.journey[i].color); lamp.intensity = 55; } else { lampAt.set(RUINS.x + 3, 5.2, RUINS.z + 9.5); lampTone.set('#a9d8ff'); lamp.intensity = 13; }
     const ease = still ? 1 : 1 - Math.exp(-dt * 3); lamp.position.lerp(lampAt, lamp.position.distanceTo(lampAt) > 30 ? 1 : ease); lamp.color.lerp(lampTone, ease);
     heart.position.set(0, 6, -499); heart.intensity = t > 10.5 ? 120 + signal * 260 : 0;
 

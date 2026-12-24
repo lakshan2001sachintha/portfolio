@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { FiArrowDown, FiDownload } from 'react-icons/fi';
+import { profile } from '../content';
 import pdf from '../assets/Sachintha Lakshan CV.pdf';
 
 const split = (word) => [...word].map((letter, i) => <span key={i} className="hero__letter">{letter}</span>);
@@ -19,9 +20,9 @@ function Role() {
 
   return (
     <section id="hero" className="hero shell" data-stop="hero" ref={ref}>
-      <h1 className="hero__name" aria-label="Sachintha Lakshan"><span aria-hidden="true">{split('Sachintha')}</span> <span aria-hidden="true">{split('Lakshan')}</span></h1>
+      <h1 className="hero__name" aria-label={profile.name}>{profile.name.split(/\s+/).map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span aria-hidden="true">{split(word)}</span></Fragment>)}</h1>
       <div className="hero__more">
-        <p className="lead">I’m a full-stack developer. I grow web apps from the roots up: database, API and interface.</p>
+        <p className="lead">{profile.intro}</p>
         <div className="actions">
           <a className="button button--main" href="#projects">See projects <FiArrowDown aria-hidden="true" /></a>
           <a className="button" href={pdf} download>Download CV <FiDownload aria-hidden="true" /></a>
