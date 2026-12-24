@@ -1,60 +1,55 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
 
-const CertificationCard = ({ image, title, link, index, issuer }) => {
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, delay: index * 0.08 },
-    },
+const spring = { stiffness: 220, damping: 20 };
+
+function CertificationCard({ image, title, issuer, date, link, index }) {
+  const rotateX = useSpring(0, spring);
+  const rotateY = useSpring(0, spring);
+  const x = useMotionValue(50);
+  const y = useMotionValue(50);
+  const light = useMotionTemplate`radial-gradient(circle at ${x}% ${y}%, rgba(245,196,81,.35), rgba(56,189,248,.16) 35%, transparent 65%)`;
+
+  const move = (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - box.left) / box.width;
+    const py = (event.clientY - box.top) / box.height;
+    rotateX.set((0.5 - py) * 14);
+    rotateY.set((px - 0.5) * 18);
+    x.set(px * 100);
+    y.set(py * 100);
   };
+  const rest = () => { rotateX.set(0); rotateY.set(0); };
 
   return (
     <motion.div
-      variants={itemVariants}
-      whileHover={{ y: -4 }}
-      className="group relative p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-[var(--star-gold)]/60 transition-all duration-300 backdrop-blur-xl shadow-lg hover:shadow-[0_0_25px_rgba(245,196,81,0.15)] flex flex-col justify-between"
+      className="artifact"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.9, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-950 border border-slate-800 mb-4">
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-transparent to-transparent"></div>
-          
-          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur border border-slate-700 text-[0.68rem] font-mono text-[var(--star-gold)] font-bold">
-            CREDENTIAL #{String(index + 1).padStart(2, '0')}
-          </div>
-        </div>
-
-        <span className="text-[0.7rem] font-mono text-[var(--star-cyan)] uppercase tracking-wider block mb-1">
-          ISSUER // {issuer || 'VERIFIED AUTHORITY'}
+      <motion.a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ rotateX, rotateY }}
+        onPointerMove={move}
+        onPointerLeave={rest}
+      >
+        <span className="artifact__image">
+          <img src={image} alt="" loading="lazy" />
+          <motion.span className="artifact__light" style={{ background: light }} />
         </span>
-        <h3 className="text-lg font-bold font-heading text-white group-hover:text-[var(--star-gold)] transition-colors">
-          {title}
-        </h3>
-      </div>
-
-      <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-        <span className="text-[0.68rem] font-mono text-emerald-400 flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          VERIFIED BADGE
+        <span className="artifact__title">{title}</span>
+        <span className="artifact__meta">
+          {issuer}{date && `, ${date}`}
+          <span>View <FiArrowUpRight aria-hidden="true" /></span>
         </span>
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-mono font-bold text-[var(--star-gold)] hover:underline flex items-center gap-1"
-        >
-          VERIFY ↗
-        </a>
-      </div>
+      </motion.a>
     </motion.div>
   );
-};
+}
 
 export default CertificationCard;
