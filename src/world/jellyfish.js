@@ -143,8 +143,8 @@ void main(){
   } else {
     a = .42 * pow(1. - s, .8); c = mix(mix(pale, vAccent, .3), vTint, s);
   }
-  float clear = (1. - haze()) * smoothstep(1.6, 4.5, distance(cameraPosition, vWp));
-  a = clamp(a, 0., .9) * clear; c *= 1.05 + uSignal * 1.4;
+  float clear = (1. - haze()) * smoothstep(1.6, 4.5, distance(cameraPosition, vWp)) * smoothstep(90., 60., distance(cameraPosition, vWp));
+  a = clamp(a, 0., .9) * clear; c *= 1.05;
   gl_FragColor = vec4(c * a, a * .72);
 }`.replace('squeezeGlow(vBeat)', '(smoothstep(0., .3, vBeat) * (1. - smoothstep(.33, .88, vBeat)))');
 
@@ -152,14 +152,10 @@ const TINTS = {
   ice: ['#5fb8ff', '#ff9ec4'], lagoon: ['#2fd6e8', '#ffb3a8'], violet: ['#8f7bff', '#ff8fd0'], rose: ['#d58cff', '#ffa6b8'],
 };
 
-// where each one lives: x, y, z, size, tint. They wander a few metres around it.
+// Only between About and Skills: x, y, z, size, tint. They wander a few metres.
 const HOMES = [
-  [15, 12.5, 4, 1.5, 'ice'], [6.5, 17, -18, 2, 'violet'], [25, 19, -24, 2.8, 'lagoon'], [10.5, 7.6, 14, 0.75, 'rose'],
-  [-5, 7.4, -62, 0.8, 'ice'], [5.5, 9, -72, 1, 'violet'],
-  [17, 12, -200, 2, 'violet'], [2, 16, -238, 1.7, 'lagoon'], [-17, 12, -238, 2.2, 'ice'], [6, 17, -250, 1.6, 'rose'],
-  [18, 11, -272, 2.1, 'lagoon'], [6, 19, -304, 1.7, 'violet'], [-17, 13, -310, 2.2, 'rose'], [15, 17, -326, 1.9, 'ice'],
-  [7, 8, -376, 0.9, 'lagoon'], [-7, 9, -398, 1, 'rose'],
-  [-6.8, 6.6, -478, 1.1, 'ice'], [9.5, 9.5, -487, 1.6, 'violet'], [-13, 14, -497, 1.9, 'rose'], [16.5, 16, -503, 2.4, 'lagoon'], [4.6, 4.8, -474, 0.75, 'lagoon'], [-17, 20, -514, 2, 'violet'],
+  [-5, 7.4, -62, 0.8, 'ice'], [5.5, 9, -72, 1, 'violet'], [-1, 11.5, -80, 0.9, 'lagoon'],
+  [1.2, 12.6, -126, 1, 'rose'], [-11.5, 11.6, -125, 1.2, 'ice'],
 ];
 
 const UP = new Vector3(0, 1, 0);
