@@ -7,12 +7,12 @@ function ProjectCards({ index, title, place, color, description, stack, image, c
       <Rise className="place__text project">
         <img className="only-flat" src={image} alt={`${title} screenshot`} loading="lazy" />
         <h3>{title}</h3>
-        <p className="project__place">{place}</p>
+        {place && <p className="project__place">{place}</p>}
         <p>{description}</p>
         <ul className="stack" aria-label="Built with">{stack.map((tool) => <li key={tool}>{tool}</li>)}</ul>
         <div className="actions">
           {demo && <a className="button button--main" href={demo} target="_blank" rel="noopener noreferrer">Open {title} <FiArrowUpRight aria-hidden="true" /></a>}
-          <a className="button" href={code} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" /> Source code</a>
+          {code && <a className="button" href={code} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" /> Source code</a>}
         </div>
       </Rise>
     </article>

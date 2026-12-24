@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { profile } from '../content';
 import SoundToggle from './SoundToggle';
 import { FiMenu, FiX } from 'react-icons/fi';
 
@@ -49,7 +50,7 @@ function NavBar() {
   return (
     <header className={`nav ${scrolled || open ? 'nav--solid' : ''}`}>
       <div className="shell nav__bar">
-        <a href="#hero" className="nav__name" onClick={() => setOpen(false)}>Sachintha</a>
+        <a href="#hero" className="nav__name" onClick={() => setOpen(false)}>{profile.name.split(/\s+/)[0]}</a>
         <nav className="nav__links" aria-label="Main">{items}</nav>
         <SoundToggle />
         <button

@@ -36,10 +36,12 @@ function Stage() {
     const measure = () => {
       const max = ScrollTrigger.maxScroll(window);
       anchors = STOP_NAMES.map((name) => {
-        const el = document.querySelector(`[data-stop="${name}"]`); const box = el.getBoundingClientRect();
+        const el = document.querySelector(`[data-stop="${name}"]`); if (!el) return null; const box = el.getBoundingClientRect();
         return Math.min(Math.max(box.top + window.scrollY + box.height / 2 - window.innerHeight / 2, 0), max);
       });
       anchors[0] = 0;
+      // a place nobody filled is passed over on the way to the next one
+      for (let i = anchors.length - 2; i > 0; i -= 1) anchors[i] ??= anchors[i + 1];
     };
     const travel = () => {
       const y = window.scrollY; let i = 0; while (i < anchors.length - 2 && y > anchors[i + 1]) i += 1;

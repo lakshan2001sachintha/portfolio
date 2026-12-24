@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@source not "./admin";
+@source not "../shared";
+@source not "../server";
+@source not "../tests";
+@source not "../admin.html";
 
 :root {
   color-scheme: dark;
