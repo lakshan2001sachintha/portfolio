@@ -1,21 +1,25 @@
 import { createScore } from './score';
 
-let ctx = null; let master; let score; let timer = 0; let playing = false; let zone = 'valley'; let volume = 0.7;
+let ctx = null; let master; let score; let timer = 0; let playing = false; let wanted = false; let zone = 'valley'; let volume = 0.7;
 
 const loudness = () => volume ** 1.6 * 2; // even steps to the ear
 
 function build() {
-  ctx = new AudioContext({ latencyHint: 'playback' });
   const limiter = ctx.createDynamicsCompressor(); limiter.threshold.value = -9; limiter.ratio.value = 8; limiter.connect(ctx.destination);
   master = ctx.createGain(); master.gain.value = 0; master.connect(limiter);
   score = createScore(ctx, master);
 }
 
-/** Call from a click or key press the first time; browsers require it. */
+/** Browsers hold sound back until the first click, tap or key press. Called
+    earlier, this waits; call it again from that gesture to let it through. */
 export async function play() {
-  if (!ctx) build();
+  wanted = true;
+  ctx ??= new AudioContext({ latencyHint: 'playback' });
   await ctx.resume();
+  if (!wanted || playing) return;
+  if (!score) build();
   playing = true;
+  if (document.hidden) ctx.suspend();
   score.place(zone, ctx.currentTime, 0.6);
   master.gain.cancelScheduledValues(ctx.currentTime);
   master.gain.setTargetAtTime(loudness(), ctx.currentTime, 1.3);
@@ -25,7 +29,8 @@ export async function play() {
 }
 
 export function pause() {
-  if (!ctx) return;
+  wanted = false;
+  if (!playing) return;
   playing = false; clearInterval(timer);
   master.gain.cancelScheduledValues(ctx.currentTime);
   master.gain.setTargetAtTime(0, ctx.currentTime, 0.45);
