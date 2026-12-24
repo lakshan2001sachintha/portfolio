@@ -42,7 +42,7 @@ function NavBar() {
   const items = links.map(([id, label]) => (
     <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>
       {label}
-      {active === id && !open && <motion.i layoutId="nav-moon" transition={{ type: 'spring', stiffness: 260, damping: 26 }} />}
+      {active === id && !open && <motion.i layoutId="nav-light" transition={{ type: 'spring', stiffness: 260, damping: 26 }} />}
     </a>
   ));
 

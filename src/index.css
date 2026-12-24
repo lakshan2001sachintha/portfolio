@@ -3,63 +3,21 @@
 :root {
   color-scheme: dark;
   --font-body: 'Hanken Grotesk', system-ui, sans-serif;
-  --font-display: 'Unbounded', 'Hanken Grotesk', system-ui, sans-serif;
-
-  /* The original palette */
-  --space-top: #0A0E17;
-  --space: #05070D;
-  --gold: #F5C451;
-  --cyan: #38BDF8;
-  --teal: #06B6D4;
-  --violet: #7C3AED;
-  --white: #F8FAFC;
-  --muted: #A3B1C6;
-  --line: rgba(255, 255, 255, 0.13);
-  --glass: rgba(10, 14, 23, 0.72);
-
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Marcellus', 'Hanken Grotesk', Georgia, serif;
+  --night: #05101b;
+  --white: #eefaff;
+  --text: #c3d8e2;
+  --glow: #5fe3f5;
+  --violet: #b79cff;
+  --line: rgba(160, 220, 240, 0.24);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  background: var(--space);
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  overflow-x: clip;
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--muted);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Nebula glow that stays put behind the canvas */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(60vw 50vh at 85% 10%, rgba(76, 29, 149, 0.34), transparent 70%),
-    radial-gradient(55vw 55vh at 5% 85%, rgba(6, 182, 212, 0.13), transparent 70%),
-    linear-gradient(var(--space-top), var(--space));
-}
-
-::selection { background: rgba(245, 196, 81, 0.35); color: #fff; }
-
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-
-html { scrollbar-color: var(--violet) var(--space); }
+html { scroll-behavior: smooth; background: var(--night); scrollbar-color: #2b7c8c var(--night); }
+body { margin: 0; min-width: 320px; overflow-x: clip; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; color: var(--text); -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(95, 227, 245, 0.35); color: #fff; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

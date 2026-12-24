@@ -1,57 +1,34 @@
-import CertificationCard from './CertificationCard';
-import Decode from './Decode';
-import linux from '../assets/web/cert-1.webp';
-import docker from '../assets/web/cert-2.webp';
-import agile from '../assets/web/cert-3.webp';
-import postman from '../assets/web/cert-4.webp';
-import multicloud from '../assets/web/cert-5.webp';
-
-const certificates = [
-  {
-    image: multicloud,
-    title: 'Multicloud Network Associate',
-    issuer: 'Aviatrix',
-    date: 'Nov 2025',
-    link: 'https://www.linkedin.com/posts/sachintha-lakshan-ba293a2b4_aviatrix-activity-7396212517565300736-J6or',
-  },
-  {
-    image: linux,
-    title: 'Introduction to Linux',
-    issuer: 'The Linux Foundation',
-    date: 'Sep 2025',
-    link: 'https://www.credly.com/badges/e0de947a-6382-4e35-bd62-c1a7aa051ad0',
-  },
-  {
-    image: docker,
-    title: 'Docker for the Absolute Beginner',
-    issuer: 'KodeKloud',
-    date: 'Aug 2025',
-    link: 'https://learn.kodekloud.com/certificate/a6cf4bdc-5f0a-455f-8e6c-b5a29fdae090',
-  },
-  {
-    image: agile,
-    title: 'Agile Project Management in ICT Projects',
-    issuer: 'University of Moratuwa',
-    link: 'https://www.linkedin.com/posts/sachintha-lakshan-ba293a2b4_pm-activity-7306227742562209792-fGLR/',
-  },
-  {
-    image: postman,
-    title: 'Postman Essentials',
-    issuer: 'KodeKloud',
-    date: 'Feb 2025',
-    link: 'https://learn.kodekloud.com/certificate/88def181-24f8-43ea-a064-f7c22bac9725',
-  },
-];
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
+import Rise from './Rise';
+import { certificates } from '../content';
+import { effects } from '../sound/soundscape';
+import { setState, useStore } from '../world/store';
 
 function Certification() {
+  const index = useStore((s) => s.certificate); const chosen = certificates[index];
+  const show = (i) => { const next = (i + certificates.length) % certificates.length; setState({ certificate: next }); effects.touch(next + 2); };
+
   return (
-    <section id="certifications" data-zone="forest" className="section shell">
-      <h2 className="title"><Decode text="Certificates gathered" /></h2>
-      <div className="artifacts">
-        {certificates.map((certificate, index) => (
-          <CertificationCard key={certificate.title} index={index} {...certificate} />
-        ))}
-      </div>
+    <section id="certifications" className="place place--low shell" data-stop="certifications">
+      <Rise className="place__text">
+        <h2>Artifacts from the ruins</h2>
+        <div className="artifact" aria-live="polite">
+          <img className="only-flat" src={chosen.image} alt={`${chosen.title} certificate`} />
+          <h3>{chosen.title}</h3>
+          <p className="artifact__issuer">{chosen.issuer}{chosen.date && `, ${chosen.date}`}</p>
+          <p>{chosen.form}</p>
+        </div>
+        <div className="actions">
+          <a className="button button--main" href={chosen.link} target="_blank" rel="noopener noreferrer">View credential <FiArrowUpRight aria-hidden="true" /></a>
+          <button type="button" className="button button--round" onClick={() => show(index - 1)} aria-label="Previous certificate"><FiArrowLeft /></button>
+          <button type="button" className="button button--round" onClick={() => show(index + 1)} aria-label="Next certificate"><FiArrowRight /></button>
+        </div>
+        <ul className="artifact__all">
+          {certificates.map((item, i) => (
+            <li key={item.title}><button type="button" aria-pressed={i === index} onClick={() => show(i)}><span>{item.title}</span><span>{item.issuer}</span></button></li>
+          ))}
+        </ul>
+      </Rise>
     </section>
   );
 }
