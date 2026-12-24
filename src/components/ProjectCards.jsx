@@ -1,120 +1,53 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
+import Decode from './Decode';
+import Reveal from './Reveal';
 
-const ProjectCards = ({
-  image,
-  title,
-  description,
-  techstack,
-  link,
-  index,
-  role,
-  planetColor = '#F5C451',
-  planetCode = 'PL-01',
-  onInspect,
-}) => {
-  const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, delay: index * 0.1 },
-    },
-  };
-
-  const techItems = Array.isArray(techstack)
-    ? techstack
-    : String(techstack)
-        .split('•')
-        .map((item) => item.trim())
-        .filter(Boolean);
+function ProjectCards({ world, planet, color, title, description, stack, image, code, demo, flip }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const tilt = useTransform(scrollYProgress, [0, 0.45, 1], [flip ? -16 : 16, 0, flip ? 8 : -8]);
+  const rise = useTransform(scrollYProgress, [0, 1], [70, -70]);
 
   return (
-    <motion.div
-      variants={itemVariants}
-      className="group planet-orbit-card w-full cursor-pointer flex flex-col justify-between"
-      onClick={() => onInspect && onInspect({ image, title, description, techstack: techItems, link, role, planetColor, planetCode })}
-    >
-      {/* Soft planet radial halo */}
-      <div
-        className="planet-halo"
-        style={{
-          background: `radial-gradient(circle, ${planetColor} 0%, transparent 70%)`,
-          top: '-3rem',
-          right: '-3rem',
-        }}
-      />
-
-      <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-slate-950">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-[#0A0E17]/40 to-transparent"></div>
-
-        {/* Orbit planet badge */}
-        <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur border border-slate-700/80 text-xs font-mono">
-          <span className="h-2 w-2 rounded-full animate-ping" style={{ backgroundColor: planetColor }}></span>
-          <span className="text-white font-bold">{planetCode}</span>
-        </div>
-
-        {/* Zoom In button hint */}
-        <div className="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-[var(--star-gold)] text-slate-950 text-xs font-mono font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_15px_rgba(245,196,81,0.5)]">
-          ZOOM IN 🔍
-        </div>
+    <article ref={ref} className={`project shell ${flip ? 'project--flip' : ''}`} style={{ '--accent': color }}>
+      <div className="project__sky">
+        <div className="world world--project" data-world={world} data-light={flip ? '0.6' : '-0.6'} />
+        <motion.a
+          className="project__shot"
+          style={{ rotateY: tilt, y: rise }}
+          href={demo ?? code}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <img src={image} alt="" loading="lazy" />
+        </motion.a>
       </div>
-
-      <div className="p-6 flex flex-col justify-between flex-1 relative z-10">
-        <div>
-          <span className="text-[0.7rem] font-mono text-[var(--star-cyan)] uppercase tracking-widest block mb-1">
-            MISSION // {role || 'EXPLORED PLANET'}
-          </span>
-          <h3 className="text-xl font-bold font-heading text-white group-hover:text-[var(--star-gold)] transition-colors">
-            {title}
-          </h3>
-          <p className="mt-2 text-sm text-slate-300 leading-relaxed line-clamp-2">
-            {description}
-          </p>
-        </div>
-
-        <div className="mt-5 pt-4 border-t border-slate-800/80">
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {techItems.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-[0.75rem] font-mono text-slate-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              className="text-xs font-mono font-bold text-[var(--star-gold)] hover:underline flex items-center gap-1"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onInspect) onInspect({ image, title, description, techstack: techItems, link, role, planetColor, planetCode });
-              }}
-            >
-              MISSION SPECS →
-            </button>
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="text-xs font-mono text-[var(--star-cyan)] hover:text-white transition-colors"
-            >
-              GITHUB ↗
+      <div className="project__text">
+        <h3><Decode text={title} step={45} /></h3>
+        <Reveal>
+          <p className="project__planet">{planet}</p>
+          <p>{description}</p>
+          <ul className="stack" aria-label="Built with">
+            {stack.map((tool) => <li key={tool}>{tool}</li>)}
+          </ul>
+          <div className="actions">
+            {demo && (
+              <a className="button button--accent" href={demo} target="_blank" rel="noopener noreferrer">
+                Open {title} <FiArrowUpRight aria-hidden="true" />
+              </a>
+            )}
+            <a className="button button--line" href={code} target="_blank" rel="noopener noreferrer">
+              <FiGithub aria-hidden="true" /> Source code
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
-    </motion.div>
+    </article>
   );
-};
+}
 
 export default ProjectCards;
