@@ -76,10 +76,10 @@ const more = [
 
 function Projects() {
   return (
-    <section id="projects" className="section">
+    <section id="projects" data-zone="sky" className="section">
       <div className="shell projects__intro">
-        <h2 className="title"><Decode text="Each project is its own planet" /></h2>
-        <Reveal><p className="lead">Drag a planet to spin it.</p></Reveal>
+        <h2 className="title"><Decode text="Each project is its own moon" /></h2>
+        <Reveal><p className="lead">Look up. Drag a moon to spin it.</p></Reveal>
       </div>
 
       {projects.map((project, index) => (

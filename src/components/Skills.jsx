@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   SiAdobephotoshop, SiDocker, SiFigma, SiGit, SiMongodb, SiNextdotjs, SiOpenjdk,
@@ -6,8 +6,10 @@ import {
 } from 'react-icons/si';
 import Decode from './Decode';
 import Reveal from './Reveal';
+import SkillTree from './SkillTree';
+import { effects } from '../sound/soundscape';
 
-const orbits = [
+const groups = [
   {
     name: 'Interfaces',
     color: '#38BDF8',
@@ -41,26 +43,31 @@ const orbits = [
 ];
 
 function Skills() {
-  const [active, setActive] = useState(orbits[0].items[1]);
+  const [active, setActive] = useState(groups[0].items[1]);
+  const pick = useCallback((skill) => {
+    if (skill === active) return;
+    setActive(skill);
+    effects.touch(groups.flatMap((group) => group.items).indexOf(skill));
+  }, [active]);
 
   return (
-    <section id="skills" className="section shell skills">
+    <section id="skills" data-zone="forest" className="section shell skills">
       <div>
-        <h2 className="title"><Decode text="Twelve moons, one toolkit" /></h2>
+        <h2 className="title"><Decode text="Every skill shares a root" /></h2>
         <Reveal>
-          <p className="lead">Pick a moon, or a name, to see what I use it for.</p>
-          {orbits.map((orbit) => (
-            <div key={orbit.name} className="skillset" style={{ '--accent': orbit.color }}>
-              <h3>{orbit.name}</h3>
+          <p className="lead">Touch a pod, or a name, to see what I use it for.</p>
+          {groups.map((group) => (
+            <div key={group.name} className="skillset" style={{ '--accent': group.color }}>
+              <h3>{group.name}</h3>
               <ul>
-                {orbit.items.map((skill) => (
+                {group.items.map((skill) => (
                   <li key={skill.name}>
                     <button
                       type="button"
                       aria-pressed={active === skill}
-                      onClick={() => setActive(skill)}
-                      onMouseEnter={() => setActive(skill)}
-                      onFocus={() => setActive(skill)}
+                      onClick={() => pick(skill)}
+                      onMouseEnter={() => pick(skill)}
+                      onFocus={() => pick(skill)}
                     >
                       {skill.name}
                     </button>
@@ -85,40 +92,8 @@ function Skills() {
         </Reveal>
       </div>
 
-      <Reveal className="orrery" y={0}>
-        <div className="orrery__star" aria-hidden="true">
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={active.name}
-              initial={{ scale: 0, rotate: -60 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: 60 }}
-              transition={{ duration: 0.2 }}
-            >
-              <active.icon />
-            </motion.span>
-          </AnimatePresence>
-        </div>
-        {orbits.map((orbit, ring) => (
-          <div
-            key={orbit.name}
-            className="orbit"
-            aria-hidden="true"
-            style={{ '--size': `${46 + ring * 26}%`, '--speed': `${48 + ring * 26}s`, '--accent': orbit.color }}
-          >
-            {orbit.items.map((skill, i) => (
-              <div key={skill.name} className="orbit__arm" style={{ '--angle': `${i * 90 + ring * 31}deg` }}>
-                <span
-                  className={`moon ${active === skill ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActive(skill)}
-                  onClick={() => setActive(skill)}
-                >
-                  <skill.icon />
-                </span>
-              </div>
-            ))}
-          </div>
-        ))}
+      <Reveal y={0}>
+        <SkillTree groups={groups} active={active} onPick={pick} />
       </Reveal>
     </section>
   );

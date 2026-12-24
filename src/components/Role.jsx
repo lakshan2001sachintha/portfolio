@@ -1,17 +1,21 @@
 import { motion } from 'framer-motion';
 import { FiArrowDown, FiDownload } from 'react-icons/fi';
-import Alien from './Alien';
 import Decode from './Decode';
-import Terrain from './Terrain';
+import Jungle from './Jungle';
 import pdf from '../assets/Sachintha Lakshan CV.pdf';
 
 function Role() {
   return (
-    <section id="hero" className="hero">
-      <div className="world world--home" data-world="home" data-light="0.75" />
-      <div className="jelly jelly--hero" data-world="jelly" data-light="0.2" data-fade="0.9" />
-      <div className="jelly jelly--hero-small" data-world="jelly" data-light="0.7" data-fade="0.6" />
-      <Terrain />
+    <section id="hero" className="hero" data-zone="sky">
+      <div className="world world--giant" data-world="giant" data-light="0.7" data-depth="8" />
+      <div className="world world--moon" data-world="home" data-light="0.75" data-depth="14" />
+      <div className="mountain mountain--far" data-world="mountain" data-light="0.8" data-seed="5.2" data-fade="0.62" data-depth="20" />
+      <div className="mountain mountain--mid" data-world="mountain" data-light="0.8" data-seed="2.4" data-fade="0.8" data-depth="30" />
+      <div className="mountain mountain--near" data-world="mountain" data-light="0.8" data-seed="8.6" data-fade="1" data-depth="46" />
+      <Jungle />
+      <div className="sprite sprite--1" data-world="sprite" data-seed="1" data-depth="60" />
+      <div className="sprite sprite--2" data-world="sprite" data-seed="2" data-depth="40" data-fade="0.8" />
+      <div className="sprite sprite--3" data-world="sprite" data-seed="3" data-depth="30" data-fade="0.7" />
 
       <div className="shell hero__content">
         <h1 className="hero__name">
@@ -23,8 +27,8 @@ function Role() {
           transition={{ duration: 1, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="hero__lead">
-            I’m a full-stack developer. I build web apps for this world and
-            imagine what the others look like.
+            I’m a full-stack developer. I grow web apps from the roots up:
+            database, API and interface.
           </p>
           <div className="actions">
             <a className="button button--gold" href="#projects">
@@ -36,7 +40,6 @@ function Role() {
           </div>
         </motion.div>
       </div>
-      <Alien />
     </section>
   );
 }

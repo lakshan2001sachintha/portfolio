@@ -45,8 +45,8 @@ const certificates = [
 
 function Certification() {
   return (
-    <section id="certifications" className="section shell">
-      <h2 className="title"><Decode text="Artifacts collected" /></h2>
+    <section id="certifications" data-zone="forest" className="section shell">
+      <h2 className="title"><Decode text="Certificates gathered" /></h2>
       <div className="artifacts">
         {certificates.map((certificate, index) => (
           <CertificationCard key={certificate.title} index={index} {...certificate} />
