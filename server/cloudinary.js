@@ -1,9 +1,10 @@
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { Problem } from './http.js';
 
-export const FORMATS = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
+export const FORMATS = ['jpg', 'jpeg', 'png', 'webp'];
 export const MAX_BYTES = 10_000_000;
 export const FOLDER = 'portfolio';
+const FIT = 'c_limit,h_2000,w_2000'; // larger pictures are stored at most this big
 
 const env = () => ({ cloud: process.env.CLOUDINARY_CLOUD_NAME?.trim(), key: process.env.CLOUDINARY_API_KEY?.trim(), secret: process.env.CLOUDINARY_API_SECRET?.trim() });
 const api = () => process.env.CLOUDINARY_API_BASE || 'https://api.cloudinary.com/v1_1';
@@ -17,7 +18,8 @@ export const sign = (params, secret) => createHash('sha1').update(Object.keys(pa
 /** The browser may upload one new file, under a name we chose, for one hour. */
 export function ticket() {
   const { cloud, key, secret } = settings();
-  const params = { allowed_formats: FORMATS.join(','), overwrite: 'false', public_id: `${FOLDER}/${randomUUID()}`, timestamp: Math.floor(Date.now() / 1000) };
+  const preset = process.env.CLOUDINARY_UPLOAD_PRESET?.trim(); // optional: adds the rest of a signed preset, such as its asset folder
+  const params = { allowed_formats: FORMATS.join(','), overwrite: 'false', public_id: `${FOLDER}/${randomUUID()}`, timestamp: Math.floor(Date.now() / 1000), transformation: FIT, ...(preset ? { upload_preset: preset } : {}) };
   return { publicId: params.public_id, url: `${api()}/${cloud}/image/upload`, fields: { ...params, api_key: key, signature: sign(params, secret) } };
 }
 

@@ -15,7 +15,7 @@ The public page works on its own. Without a database it shows the content in `sh
 
 1. **Database.** In the Vercel project open Storage, create a Neon Postgres database and connect it to Production. This adds `DATABASE_URL`. Any other Postgres, such as Supabase, works too: paste its pooled address as `DATABASE_URL`. Tables are created on first use, filled with the current portfolio.
 2. **First admin.** Under Settings > Environment Variables add `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12 characters or more). They are read only while no admin exists. After your first sign-in, delete `ADMIN_PASSWORD`.
-3. **Images.** From the Cloudinary dashboard, under API Keys, add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Mark the secret as sensitive.
+3. **Images.** From the Cloudinary dashboard, under API Keys, add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. Mark the secret as sensitive. Uploads accept JPG, PNG and WebP and are stored at 2000 × 2000 pixels at most. No upload preset is needed; to use a signed one, for example for its asset folder, put its name in `CLOUDINARY_UPLOAD_PRESET`.
 4. **Redeploy**, then open `/admin`.
 
 Set these for Production only, or give Preview its own database, so test deployments cannot change the live content.
