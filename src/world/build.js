@@ -4,6 +4,7 @@ import { createGrove, createIslands, createLandmarks, createRuins, createShafts,
 import { createGround, createSkyMountains, createSpores, createWildlife, plantValley } from './valley';
 import { createFall, createLake, createRiver, releaseFalls } from './water';
 import { createSky, MOONLIGHT } from './sky';
+import { createJellyfish } from './jellyfish';
 import { broadleaf, lantern, skyRock } from './flora';
 import { cameraAt, GROVE, LAKE, MOODS, riverX, RUINS } from './layout';
 import { lotus, pad } from './pads';
@@ -58,6 +59,7 @@ export async function buildWorld({ renderer, content, quality, cancelled }) {
 
   world.add(createShafts(mats, [[2, 26, -66, 1.2], [-9, 27, -74, 1], [10, 25, -88, 0.9], [-3, 26, -118, 1.5], [8, 26, -124, 1], [-3, 25, -402, 1], [RUINS.x + 5, 26, RUINS.z - 1, 1.6], [RUINS.x - 7, 25, RUINS.z - 6, 1]]));
   const life = createWildlife(mats, quality); world.add(life.group);
+  const jellyfish = createJellyfish(quality); world.add(jellyfish.mesh);
   const spores = createSpores(quality.spores); world.add(spores);
   await rest(); if (cancelled()) return null;
   finishGlow();
@@ -113,11 +115,11 @@ export async function buildWorld({ renderer, content, quality, cancelled }) {
       ruins.artifacts.forEach((spot, i) => {
         const u = spot.userData; u.on = MathUtils.damp(u.on, i === state.certificate ? 1 : 0, 4, dt || 1);
         u.push *= 0.95; u.spin += dt * (0.12 + u.on * 0.2) + u.push; u.artifact.rotation.y = u.on > 0.5 && i === 1 ? Math.sin(u.spin) * 0.6 : u.spin;
-        u.artifact.position.y = 2.65 + u.on * 0.12 + Math.sin(time * 0.7 + i) * 0.07; u.artifact.scale.setScalar(0.85 + u.on * 0.28); u.animate(time, u.on); u.screen.visible = u.on > 0.02; u.screen.scale.setScalar(Math.max(u.on, 0.001));
+        u.artifact.position.y = 2.65 + u.on * 0.12 + Math.sin(time * 0.7 + i) * 0.07; u.artifact.scale.setScalar(0.85 + u.on * 0.28); u.animate(time, u.on); u.screen.visible = u.on > 0.02 && t > 10.2; u.screen.scale.setScalar(Math.max(u.on, 0.001));
       });
     }
     lake.material.uniforms.time.value = time * 0.22;
-    life.update(time, camera, lure);
+    life.update(time, camera, lure); jellyfish.update(time, camera);
 
     // one real lamp follows the place being visited
     if (t < 1.4) { lampAt.set(17, 4, -17); lampTone.copy(PALETTE.cyan); lamp.intensity = 26; } else if (t < 2.5) { lampAt.set(GROVE.x, 5.5, GROVE.z + 4); lampTone.copy(tones12[Math.max(grove.pods.findIndex((p) => p.userData.name === state.skill), 0)]); lamp.intensity = 34; } else if (t < 7) { const i = MathUtils.clamp(Math.round(t) - 3, 0, 3); lampAt.copy(islands[i].position).add(centre.set(0, 3.2, 3.4)); lampTone.copy(tones[i]); lamp.intensity = 42; } else if (t < 10.6) { const i = MathUtils.clamp(Math.round(t) - 8, 0, 2); lampAt.copy(landmarks.gems[i].position); lampTone.set(content.journey[i].color); lamp.intensity = 55; } else { lampAt.set(RUINS.x + 3, 5.2, RUINS.z + 9.5); lampTone.set('#a9d8ff'); lamp.intensity = 13; }
