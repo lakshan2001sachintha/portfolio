@@ -39,15 +39,24 @@ h2 { font-size: clamp(2.2rem, 4.3vw, 4rem); line-height: 1.06; letter-spacing: -
 .nav__sheet a { padding-block: 0.85rem; border-top: 1px solid var(--line); font-size: 1.15rem; }
 .nav__sheet a:last-child { margin-bottom: 1.25rem; }
 .sound { display: flex; align-items: center; gap: 0.75rem; margin-left: clamp(1rem, 2.4vw, 2.4rem); }
-.sound button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.4rem; color: var(--white); white-space: nowrap; cursor: pointer; }
-.sound svg { font-size: 1.2rem; }
-.sound.is-on svg { color: var(--glow); }
+.sound > button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.4rem; color: var(--white); white-space: nowrap; cursor: pointer; }
+.sound > button svg { font-size: 1.2rem; }
+.sound.is-on > button svg { color: var(--glow); }
 .sound input { width: 5.5rem; accent-color: var(--glow); cursor: pointer; }
 @media (max-width: 1000px) {
   .nav__links { display: none; } .nav .sound { margin-left: auto; } .nav__toggle { display: block; margin-left: 0.4rem; }
 }
-@media (max-width: 480px) { .sound input { width: 4.2rem; } .sound span { display: none; } .sound button { padding: 0 0.8rem; } }
+@media (max-width: 480px) { .sound input { width: 4.2rem; } .sound > button span { display: none; } .sound > button { padding: 0 0.8rem; } }
 @media (min-width: 1001px) { .nav__sheet { display: none; } }
+
+/* Opening screen, shown when the browser needs a click before it allows sound */
+.welcome { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 2rem 1.25rem; border: 0; color: var(--white); text-align: center; cursor: pointer; background: radial-gradient(80% 70% at 50% 50%, rgba(4, 16, 27, 0.72), rgba(3, 11, 19, 0.5)); }
+.welcome[open] { display: grid; align-content: center; justify-items: center; gap: 1.1rem; }
+.welcome::backdrop { background: none; }
+.welcome .actions { justify-content: center; margin-top: 1rem; }
+html:has(.welcome[open]) { overflow: hidden; scrollbar-gutter: stable; }
+main, .nav__bar > *, .sound > :not(dialog) { transition: opacity 0.7s; }
+html:has(.welcome[open]) :is(main, .nav__bar > :not(.sound), .sound > :not(dialog)) { opacity: 0; }
 
 /* Valley */
 .hero { overflow-x: clip; min-height: 118vh; padding-block: 7rem 22vh; display: flex; flex-direction: column; justify-content: center; gap: 1.8rem; }
